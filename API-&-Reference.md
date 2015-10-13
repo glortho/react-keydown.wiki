@@ -47,4 +47,4 @@ setBinding({
 ### @keydownScoped
 Scope|Arguments|Description
 -----|---------|-----------
-Method | Same as `@keydown` method decorator | When used with the class decorator (required), this bypasses the need to examine props manually. It will look for the supplied key arguments in the incoming props and, if found, trigger the decorated method. Unlike `@keydown`, it does not establish the component of the decorated method as the scope where the binding will work. It relies instead on the class decorator to establish the scope.<br><br>Alias: 
+Method | Same as `@keydown` method decorator | When used with the class decorator (required), this bypasses the need to examine props manually. It will look for the supplied key arguments in the incoming props and, if found, trigger the decorated method. Unlike `@keydown`, it does not establish the component of the decorated method as the scope where the binding will work. It relies instead on the class decorator to establish the scope.<br><br>Alias: None - work with `nextProps.keydown.event` prop in React lifecycle methods.
