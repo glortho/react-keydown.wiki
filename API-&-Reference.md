@@ -1,6 +1,12 @@
-## Decorators
+## Sections
+* [Decorators](#decorators)
+ * [@keydown](#keydown)
+ * [@keydownScoped](#keydownScoped)
+* [Keys](#keys)
 
-#### @keydown
+## <a name="decorators">Decorators</a>
+
+#### <a name="keydown">@keydown</a>
 Scope|Arguments|Description
 -----|---------|-----------
 Class | (Optional) integer key codes or strings, or an array of the same. (See below for key reference.) | Class decorator to pass keydown events into the decorated component.<br>&middot; Alias: `keydown( MyComponent )`
@@ -33,7 +39,15 @@ class MyComponent extends React.Component {
 }
 
 // non-decorator pattern
+import { onMount, onUnmount, setBinding } from 'react-keydown/lib/listeners';
+
 class MyComponent extends React.Component {
+  componentDidMount() {
+    onMount.call( this );
+  }
+  componentWillUnmount() {
+    onUnmount.call( this );
+  }
   submit( event ) {}
 }
 
@@ -44,7 +58,7 @@ setBinding({
 });
 ```
 
-### @keydownScoped
+### <a name="keydownScoped">@keydownScoped</a>
 Scope|Arguments|Description
 -----|---------|-----------
 Method | Same as `@keydown` method decorator | When used with the class decorator (required), this bypasses the need to examine props manually. It will look for the supplied key arguments in the incoming props and, if found, trigger the decorated method. Unlike `@keydown`, it does not establish the component of the decorated method as the scope where the binding will work. It relies instead on the class decorator to establish the scope.<br><br>Alias: None - work with `nextProps.keydown.event` prop in React lifecycle methods.
@@ -63,4 +77,27 @@ class MyOtherComponent extends React.Component {
   @keydownScoped( 'ctrl+shift+j' )
   goDown( event ) {}
 }
+```
+
+## <a name="keys">Keys</a>
+
+React Keydown can currently handle the following strings as key specifications:
+* a-z
+* 0-9
+* ; - = \\ / , . \ ` [ ]
+* enter (aka return), tab, up, down, left, right, space, backspace
+
+Note that you can use shift + the above keys to specify the shifted version of that key – i.e. 'shift+1' to specify the '!' key. Case is otherwise ignored.
+
+You can also prepend any number of the following modifier keys to your key specification:
+* ctrl (aka control)
+* shift
+* alt (aka option)
+* meta (aka `command` or `cmd`)
+
+###### Examples
+
+```javascript
+@keydown( 'j', 'k', 'h', 'l' )
+@keydown( 'ctrl+shift+enter', 'cmd+z' )
 ```
