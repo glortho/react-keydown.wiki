@@ -100,6 +100,8 @@ React Keydown can currently handle the following strings as key specifications:
 
 Note that you can use shift + the above keys to specify the shifted version of that key – i.e. 'shift+1' to specify the '!' key. Case is otherwise ignored.
 
+#### Modifier Keys
+
 You can also prepend any number of the following modifier keys to your key specification, separating keys with `+`:
 
 * ctrl (aka control)
