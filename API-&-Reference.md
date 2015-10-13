@@ -14,31 +14,42 @@ Method | (Required) integer key codes or strings, or an array of the same. | Met
 
 ###### Examples
 ```javascript
+
 // class decorator with string arguments
+
 @keydown( 'up', 'down', 'right', 'left' )
 class MyComponent extends React.Component {}
 
+
 // class decorator with array of key codes
+
 @keydown( [ 37, 38, 39, 40 ] )
 class MyComponent extends React.Component {}
 
+
 // higher-order component pattern with no key arguments
+
 class MyComponent extends React.Component {}
 export default keydown( MyComponent );
 
+
 // higher-order component with key arguments
+
 class MyComponent extends React.Component {}
 export default keydown( 'up', 'down' )( MyComponent );
 
 
 // method decorator
+
 class MyComponent extends React.Component {
 
   @keydown( 'ctrl+enter' )
   submit( event ) {}
 }
 
+
 // non-decorator pattern
+
 import { onMount, onUnmount, setBinding } from 'react-keydown/lib/listeners';
 
 class MyComponent extends React.Component {
