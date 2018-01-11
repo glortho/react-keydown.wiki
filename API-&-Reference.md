@@ -50,7 +50,7 @@ class MyComponent extends React.Component {
 
 // non-decorator pattern
 
-import { onMount, onUnmount, setBinding } from 'react-keydown/lib/listeners';
+import { onMount, onUnmount, setBinding } from 'react-keydown/dist/lib/event_handlers';
 
 class MyComponent extends React.Component {
   componentDidMount() {
