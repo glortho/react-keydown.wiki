@@ -54,10 +54,10 @@ import { onMount, onUnmount, setBinding } from 'react-keydown/dist/event_handler
 
 class MyComponent extends React.Component {
   componentDidMount() {
-    onMount.call( this );
+    onMount( this );
   }
   componentWillUnmount() {
-    onUnmount.call( this );
+    onUnmount( this );
   }
   submit( event ) {}
 }
